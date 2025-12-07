@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="/css/style.css">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+    <a href="/movies">Movies</a> |
+    <% if (!user) { %>
+      <a href="/login">Login</a> |
+      <a href="/register">Register</a>
+    <% } else { %>
+      <span>Welcome, <%= user.username %></span> |
+      <a href="/logout">Logout</a>
+    <% } %>
+</nav>
+<hr>
+<% if (success_msg) { %><p style="color:green;"><%= success_msg %></p><% } %>
+<% if (error_msg) { %><p style="color:red;"><%= error_msg %></p><% } %>

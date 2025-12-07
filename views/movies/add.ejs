@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <h1>Add Movie</h1>
+    
+<% errors.forEach(error => { %>
+  <p style="color:red;"><%= error.msg %></p>
+<% }) %>
+
+    <form action="/movies/add" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="description">Description:</label>
+        <textarea name="description" id="description" required></textarea>
+
+        <label for="year">Year:</label>
+        <input type="number" name="year" id="year" required>
+
+        <label for="genres">Genres (comma separated):</label>
+        <input type="text" name="genres" id="genres" required>
+
+        <label for="rating">Rating (0-10):</label>
+        <input type="number" name="rating" id="rating" step="0.1" min="0" max="10" required>
+
+        <label for="screening">Screening Info:</label>
+        <input type="text" name="screening" id="screening" placeholder="Where it's showing">
+
+        <input type="submit" value="Add Movie">
+    </form>
+</div>
+
+<%- include('../partials/footer') %>

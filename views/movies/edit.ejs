@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1>Edit Movie</h1>
+
+<% errors.forEach(error => { %>
+  <p style="color:red;"><%= error.msg %></p>
+<% }) %>
+
+<form action="/movies/edit/<%= movie._id %>" method="POST">
+  <label>Name:</label>
+  <input type="text" name="name" value="<%= movie.name %>" required><br>
+
+  <label>Description:</label>
+  <textarea name="description" required><%= movie.description %></textarea><br>
+
+  <label>Year:</label>
+  <input type="number" name="year" value="<%= movie.year %>" required><br>
+
+  <label>Genres (comma separated):</label>
+  <input type="text" name="genres" value="<%= movie.genres.join(', ') %>"><br>
+
+  <label>Rating (0-10):</label>
+  <input type="number" name="rating" value="<%= movie.rating %>" min="0" max="10"><br>
+
+  <button type="submit">Update Movie</button>
+</form>
+<%- include('../partials/footer') %>

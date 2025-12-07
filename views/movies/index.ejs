@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+<h1>All Movies</h1>
+<a href="/movies/add"><button>Add Movie</button></a>
+
+<ul>
+  <% movies.forEach(movie => { %>
+    <li>
+      <a href="/movies/<%= movie._id %>"><%= movie.name %> (<%= movie.year %>)</a>
+    </li>
+  <% }) %>
+</ul>
+</div>
+
+<%- include('../partials/footer') %>

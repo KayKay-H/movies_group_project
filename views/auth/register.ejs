@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1>Register</h1>
+
+<% errors.forEach(error => { %>
+  <p style="color:red;"><%= error.msg %></p>
+<% }) %>
+
+<form action="/register" method="POST">
+  <label>Username:</label>
+  <input type="text" name="username" value="<%= username %>" required><br>
+
+  <label>Email:</label>
+  <input type="email" name="email" value="<%= email %>" required><br>
+
+  <label>Password:</label>
+  <input type="password" name="password" value="<%= password %>" required><br>
+
+  <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Login</a></p>
+
+<%- include('../partials/footer') %>
